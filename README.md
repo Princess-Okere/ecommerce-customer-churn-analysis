@@ -391,7 +391,7 @@ Across all charts I made the same design choices. Values are printed on the bars
 
 ### Chart 1: Customers by churn status
 
-![Customers by churn status]()
+![Customers by churn status](https://github.com/Princess-Okere/ecommerce-customer-churn-analysis/blob/4e2afaf55647d632cd09a2de15729e8950b09ee9/01_customers_by_churn_status.png)
 
 - **Chart and purpose:** A bar chart of the number of retained and churned customers, to show the scale of the problem and the imbalance in the outcome.
 - **Why this chart:** With two categories, a bar chart with the counts printed on the bars is the simplest honest display. The y-axis ticks are removed because the labels carry the values.
@@ -400,7 +400,7 @@ Across all charts I made the same design choices. Values are printed on the bars
 
 ### Chart 2: Churn rate by customer value tier
 
-![Churn rate by customer value tier](images/02_churn_rate_by_value_tier.png)
+![Churn rate by customer value tier](https://github.com/Princess-Okere/ecommerce-customer-churn-analysis/blob/4e2afaf55647d632cd09a2de15729e8950b09ee9/02_churn_rate_by_value_tier.png)
 
 - **Chart and purpose:** A bar chart of the churn rate in each of the four value tiers, with a dashed line at the overall churn rate.
 - **Why this chart:** The tiers are an ordered scale, and bars let the eye compare their heights directly. The dashed benchmark shows immediately which tiers are above or below the company average, which is more informative than reading four numbers.
@@ -409,7 +409,7 @@ Across all charts I made the same design choices. Values are printed on the bars
 
 ### Chart 3: Churn rate by engagement level
 
-![Churn rate by engagement level](images/03_engagement_ladder_heatmap.png)
+![Churn rate by engagement level](https://github.com/Princess-Okere/ecommerce-customer-churn-analysis/blob/4e2afaf55647d632cd09a2de15729e8950b09ee9/03_engagement_ladder_heatmap.png)
 
 - **Chart and purpose:** A heat map with eight engagement behaviours in rows and the four groups (lowest to highest 25%) in columns. Each cell holds a churn rate.
 - **Why this chart:** Eight behaviours across four groups is 32 values. A heat map lets the reader see the overall pattern at once through colour intensity, while the printed numbers keep the exact values available. Rows are sorted by the size of the gap, so the strongest signals appear at the top.
