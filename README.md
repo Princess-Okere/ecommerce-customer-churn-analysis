@@ -391,7 +391,7 @@ Across all charts I made the same design choices. Values are printed on the bars
 
 ### Chart 1: Customers by churn status
 
-![Customers by churn status](images/01_customers_by_churn_status.png)
+![Customers by churn status]()
 
 - **Chart and purpose:** A bar chart of the number of retained and churned customers, to show the scale of the problem and the imbalance in the outcome.
 - **Why this chart:** With two categories, a bar chart with the counts printed on the bars is the simplest honest display. The y-axis ticks are removed because the labels carry the values.
