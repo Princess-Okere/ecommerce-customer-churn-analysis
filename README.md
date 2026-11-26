@@ -418,7 +418,7 @@ Across all charts I made the same design choices. Values are printed on the bars
 
 ### Chart 4: Churn rate by friction level
 
-![Churn rate by friction level](images/04_friction_ladder_heatmap.png)
+![Churn rate by friction level](https://github.com/Princess-Okere/ecommerce-customer-churn-analysis/blob/381e93b0fca2efd1fa6140f69c7573f979a539ae/04_friction_ladder_heatmap.png)
 
 - **Chart and purpose:** The same heat map design for the three friction behaviours: cart abandonment, customer service calls, and returns rate.
 - **Why this chart:** Reusing the design lets the reader compare the engagement and friction results directly.
@@ -427,7 +427,7 @@ Across all charts I made the same design choices. Values are printed on the bars
 
 ### Chart 5: Discount usage versus purchase frequency
 
-![Discount usage vs purchase frequency](images/05_discount_vs_purchase_frequency_heatmap.png)
+![Discount usage vs purchase frequency](https://github.com/Princess-Okere/ecommerce-customer-churn-analysis/blob/381e93b0fca2efd1fa6140f69c7573f979a539ae/05_discount_vs_purchase_frequency_heatmap.png)
 
 - **Chart and purpose:** A 4 × 4 heat map showing the churn rate for every combination of discount usage group and purchase frequency group.
 - **Why this chart:** It answers a two-variable question that a single bar chart cannot: whether discounts matter for customers who buy equally often.
@@ -436,7 +436,7 @@ Across all charts I made the same design choices. Values are printed on the bars
 
 ### Chart 6: Churn rate by days since last purchase
 
-![Churn rate by days since last purchase](images/06_churn_rate_by_recency.png)
+![Churn rate by days since last purchase](https://github.com/Princess-Okere/ecommerce-customer-churn-analysis/blob/381e93b0fca2efd1fa6140f69c7573f979a539ae/06_churn_rate_by_recency.png)
 
 - **Chart and purpose:** A bar chart of churn rate across five inactivity windows, with the overall churn rate as a dashed line.
 - **Why this chart:** The windows are ordered in time, so a bar chart shows the progression, and the reference line shows when risk crosses the company average.
@@ -445,10 +445,10 @@ Across all charts I made the same design choices. Values are printed on the bars
 
 ### Chart 7: Churn-rate swing across each behaviour
 
-![Churn-rate swing across each behaviour](images/07_behavior_signal_ranking.png)
+![Churn-rate swing across each behaviour](https://github.com/Princess-Okere/ecommerce-customer-churn-analysis/blob/381e93b0fca2efd1fa6140f69c7573f979a539ae/07%20behavior%20signal%20ranking..png)
 
 - **Chart and purpose:** A ranked horizontal bar chart of the churn-rate gap for each of the 15 behaviours.
-- **Why this chart:** A ranking is best read as a sorted bar chart, and horizontal bars give the long variable names room. The recency bar is coloured grey to mark it as different in kind, a late-stage sign, from the other behaviours.
+- **Why this chart:** A ranking is best read as a sorted bar chart, and horizontal bars give the long variable names room.
 - **What it shows:** Cart abandonment (34.0) and customer service calls (32.0) lead, followed by the engagement behaviours (22.0 to 27.6) and purchase frequency (22.5). Discount usage (9.8) and returns rate (8.0) are at the bottom.
 - **Business insight:** If a team can only watch a few signals, friction and engagement signals separate churners best.
 
