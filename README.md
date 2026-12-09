@@ -6,6 +6,18 @@ An exploratory analysis of 50,000 e-commerce customers in Python, built to answe
 **Data:** Customer Engagement and Churn Analytics Dataset from Kaggle · 50,000 customers · 25 variables
 **Scope:** Data cleaning, exploratory analysis, and seven business questions. The analysis is descriptive. It finds patterns and associations and does not include a predictive model.
 
+## Table of Contents
+
+1. [Project Overview](#1-project-overview)
+2. [Data Understanding](#2-data-understanding)
+3. [Data Cleaning and Preprocessing](#3-data-cleaning-and-preprocessing)
+4. [Exploratory Data Analysis: Approach and Techniques](#4-exploratory-data-analysis-approach-and-techniques)
+5. [Data Visualization](#5-data-visualization)
+6. [Business Questions, Findings, and Insights](#6-business-questions-findings-and-insights)
+7. [Overall Findings and Business Implications](#7-overall-findings-and-business-implications)
+8. [Limitations and Areas for Further Investigation](#8-limitations-and-areas-for-further-investigation)
+9. [Conclusion](#9-conclusion)
+
 ---
 ## Project Overview
 
@@ -13,72 +25,269 @@ Customer churn is the loss of customers who stop buying from, or stop subscribin
 
 This project investigates those questions for a platform with 50,000 customers. I set out to measure the overall churn rate, establish how much customer value is leaving, find where churn is concentrated, and rank the behaviours that accompany it, while being clear about what the data cannot show.
 
+### 1.2 Objectives
 
-## Headline findings
+I set out to:
 
-**28.9% of customers churned** (14,450 of 50,000).
+- Measure the overall churn rate and describe how churned customers differ from retained customers.
+- Establish how much customer value is leaving, and whether the business is losing its most valuable or its least valuable customers.
+- Find where churn is concentrated across country, age, tenure, and signup quarter.
+- Examine which engagement, friction, and purchasing behaviours accompany churn, and rank them as potential warning signals.
+- Turn the technical results into findings a retention or marketing team could act on, while being clear about what the data cannot show.
 
-**1. Churn hits both ends of the customer-value range.** Churned customers hold 28.6% of total lifetime value, almost exactly their 28.9% share of customers, which looks unremarkable. Splitting customers into four equal value tiers shows otherwise: churn is 41.3% in the lowest tier and 39.6% in the highest, but only 20.3% and 14.4% in the middle two. Nearly 4 in 10 of the most valuable customers have churned, and the average hid it.
+### 1.3 Business questions
 
-![Churn rate by customer value tier](images/02_churn_rate_by_value_tier.png)
+The notebook opens with 7 business questions:
 
-**2. Churn is concentrated in customers aged 18–24.** They churn at 48.4%, while every other age band sits between 25.5% and 26.6%. Country, tenure, and signup quarter show no meaningful differences.
+1. **Q1.** What is our churn rate, and how do churned customers differ from retained ones?
+2. **Q2.** How much value is leaving with churned customers, and are we losing our best customers or our least valuable ones?
+3. **Q3.** Where is churn concentrated: by country, age group, tenure, or signup quarter?
+4. **Q4.** Do churned customers disengage before they leave?
+5. **Q5.** Is dissatisfaction driving churn: service calls, returns, and cart abandonment?
+6. **Q6.** Does purchase behaviour and discount dependence signal churn risk?
+7. **Q7.** Which behaviours are the strongest early-warning signals of churn?
 
-**3. Churned customers engage less and meet more friction.** They log in less (9.1 times against 12.6), open fewer emails (15.9% against 22.9%), buy less often, and make more service calls (6.9 against 5.2). Churn in the lowest-engagement groups is 41.5% to 46.4%, against 18.7% to 19.9% in the highest.
 
-**4. A buying habit matters more than discounts.** Customers with the fewest purchases churn at 45.5%, about double the rate of everyone else, and heavy discount use does not rescue them.
+### 1.4 Scope and approach
 
-![Churn rate by discount usage and purchase frequency](images/05_discount_vs_purchase_frequency_heatmap.png)
+The work follows a deliberate order: inspect and clean the data, establish the baseline churn rate, measure what churn costs in value, locate it across customer segments, and then examine behaviour. Each stage uses the previous one. The data is a snapshot with no transaction dates, so the analysis compares groups of customers. It cannot follow an individual customer over time.
 
-**5. Friction and low engagement are the strongest signals.** Ranking 15 behaviours by how much churn differs between their lowest and highest groups, cart abandonment (34.0 points) and customer service calls (32.0) come first, followed by the engagement measures (22 to 28 points). Discount usage and returns rate are weak. Days since last purchase is a late-stage sign: churn climbs from 23.4% to 49.8% as inactivity grows, but a customer who has stopped buying may already be leaving.
+## 2. Data Understanding
 
-![Churn-rate swing across each behaviour](images/07_behavior_signal_ranking.png)
+### 2.1 Source and structure
+
+The data was loaded from `eCommerce-dataset.csv`. It has **50,000 rows and 25 columns**. Each row is a single customer. There is no customer identifier column. Of the 25 columns, 19 are stored as decimal numbers (`float64`), 2 as integers (`Login_Frequency` and `Churned`), and 4 as text (`Gender`, `Country`, `City`, `Signup_Quarter`).
+
+The dataset arrived without a data dictionary, so the meaning of each variable is interpreted from its name and its range of values.
+
+
+### 2.2 Variables
+
+I grouped the variables by what they describe. The notebook uses the same five groupings when presenting the churned-versus-retained profile (Q1).
+
+- **Customer profile and lifecycle:** Age, Gender, Country, City, Membership_Years, Signup_Quarter
+- **Engagement and interaction:** Login_Frequency, Session_Duration_Avg, Pages_Per_Session, Wishlist_Items, Email_Open_Rate, Product_Reviews_Written, Social_Media_Engagement_Score, Mobile_App_Usage
+- **Purchasing behaviour:** Total_Purchases, Average_Order_Value, Days_Since_Last_Purchase, Cart_Abandonment_Rate, Discount_Usage_Rate
+- **Customer experience:** Customer_Service_Calls, Returns_Rate
+- **Financial behaviour:** Payment_Method_Diversity, Lifetime_Value, Credit_Balance
+- **Outcome:** Churned (0 = retained, 1 = churned)
+
+Several count-type columns are stored as decimals. This is a side effect of missing values: pandas stores a missing value as a floating-point `NaN`, so a column containing even one missing value is converted from integer to float. I noted this in the notebook when I inspected `Age`.
+
+### 2.3 Why this data suits the problem
+
+The dataset covers the three things a retention analysis needs: an outcome (`Churned`), a measure of customer worth (`Lifetime_Value`), and a wide set of behavioural signals (engagement, purchasing, friction, and financial variables). Because the outcome is a binary label, every behavioural variable can be compared between churned and retained customers, and the churn rate can be calculated for any group of customers.
+
+### 2.4 First look at the outcome
+
+Of the 50,000 customers, **35,550 were retained (71.1%)** and **14,450 churned (28.9%)**. The outcome is moderately imbalanced rather than extremely so.
+
+### 2.5 What the first inspection revealed
+
+I began with `df.shape`, `df.head()`, `df.info()`, a transposed `df.describe()`, and a count of missing values per column. The `describe()` output, and in particular the minimum and maximum of each column, exposed the data quality problems documented in Section 3: an age range of 5 to 200, a purchase count as low as −13 with a maximum of 128.7, and two rate columns that exceed 100. The rate variables (cart abandonment, discount usage, returns, email open rate) are expressed on a 0–100 scale, judging by their typical values.
 
 ---
 
-## How I analysed it
+## 3. Data Cleaning and Preprocessing
 
-`Churned` is 0 or 1, so its average for any group of customers is that group's churn rate, and one calculation serves every comparison. I judged each group against the overall rate of 28.9%, in percentage points. For behaviours, I sorted customers from lowest to highest and cut them into four equal groups, which shows how churn changes across the range of a behaviour instead of comparing only averages.
+### 3.1 Summary of operations
+
+| Operation | Outcome |
+|---|---|
+| Quality inspection (shape, types, summary statistics, null counts) | Identified impossible values and missing values |
+| Duplicate check | 0 duplicate rows |
+| Category consistency check (Gender, Country) | No spelling variants found |
+| Investigation of invalid values (Age, Total_Purchases, rate columns) | 327 invalid cells identified across four columns |
+| Cross-column consistency check (purchases, order value, lifetime value) | Purchase count identified as the faulty field in negative rows |
+| Problems-per-row check | 326 rows affected; only 1 row had two problems |
+| Working copy and cell-level blanking | Invalid cells set to missing; all 50,000 rows retained |
+| Missing-value review | Left as missing; non-null counts reported with results |
+| Missingness-versus-churn check | Some gaps are linked to churn (see 3.9) |
+| Derived columns and helper functions | Five derived columns; four helper functions |
+
+I kept the original data frame untouched (`df`) and did all cleaning on a copy (`df_clean`). This means the raw data stays available for checking any decision.
+
+### 3.2 Quality inspection
+
+**What I did:** I checked the dimensions, the first rows, the data types and non-null counts (`df.info()`), the summary statistics of every numeric column (`df.describe().T`), and the number of missing values in each column.
+
+**Why:** Summary statistics are the quickest way to find values that cannot be real. A column's minimum and maximum, compared with its quartiles, shows immediately whether extreme values are isolated or part of the normal range.
+
+**Outcome:** The minimum and maximum values flagged four problem areas, described in 3.4. The null count showed 14 of the 25 columns contain missing values, covered in 3.8.
+
+### 3.3 Duplicates and category consistency
+
+**Duplicates.** `df.duplicated().sum()` returned **0**. Duplicate rows would have counted some customers twice and distorted every rate. Because the dataset has no customer ID, this check only catches rows that are identical in all 25 columns, which is the most that can be tested.
+
+**Category consistency.** I listed the unique values of `Gender` (Male, Female, Other) and `Country` (France, UK, Canada, USA, India, Japan, Germany, Australia), specifically to look for spelling variants that would split one category into two, such as "USA" and "usa". There were none. `Signup_Quarter` appears later in the analysis with four clean values (Q1 to Q4). The notebook does not include a separate unique-value check for `City`.
+
+### 3.4 Invalid values: investigation and rules
+
+I investigated each suspicious column by counting the affected rows and looking at the actual values, instead of applying a blanket rule.
+
+
+| Column | Problem | Rows affected | Rule applied |
+|---|---|---|---|
+| **Age** | Minimum 5, maximum 200 | 30 below 18 (age 5: 16 rows; age 10: 14 rows); 20 above 100 (age 150: 9 rows; age 200: 11 rows) | Age below 18 or above 100 is invalid |
+| **Total_Purchases** | Negative counts (minimum −13) | 40 | Negative values are invalid |
+| **Cart_Abandonment_Rate** | Maximum 143.74 on a 0–100 scale | 30 above 100 | Values above 100 are invalid |
+| **Discount_Usage_Rate** | Maximum 116.64 on a 0–100 scale | 207 above 100 | Values above 100 are invalid |
+
+**Age:** An online shopping platform is not expected to have customers aged 5 or 10 (except of course a platform has parental guidance rules that covers that), and an age of 150 or 200 is impossible. I recorded in the notebook that any age under 18 should be investigated. The value counts show why a cut-off at 18 is a reasonable boundary: the valid ages form a continuous range from 18 to 75, and there are no customers aged 11 to 17. The values 5, 10, 150, and 200 are isolated and sit outside that range.
+
+**Total_Purchases:** This column counts purchases, so it should be neither negative nor fractional. I found 40 negative values and 11,241 values that are not whole numbers. I treated these two problems differently (see 3.7).
+
+**Rate columns:** Cart abandonment, discount usage, returns, email open rate, and social media engagement are all percentages on a 0–100 scale. I tested all five for values above 100 or below 0. Only cart abandonment (30 rows) and discount usage (207 rows) exceeded 100. None had negative values.
+
+### 3.5 Cross-column consistency check
+
+For the negative `Total_Purchases` rows I looked at the other two money-related columns. Those rows still had positive values for `Average_Order_Value` and `Lifetime_Value`. For example, a row with −9.1 purchases had an average order value of 285.01 and a lifetime value of 4,885.17. In contrast, every row with `Total_Purchases` equal to zero had a `Lifetime_Value` of zero, which is consistent. There are nine such rows, and each still carries an average order value.
+
+**Interpretation:** A customer with a positive lifetime value must have bought something, so for the negative rows the purchase count looks like the faulty field, not the order value or lifetime value. This supports blanking only the faulty cell and keeping the rest of the row.
+
+### 3.6 Cell-level versus row-level treatment
+
+Before choosing a treatment I counted how many rows had more than one problem.
+
+| Problems in a row | Rows |
+|---|---|
+| 0 | 49,674 |
+| 1 | 325 |
+| 2 | 1 |
+
+Only 326 rows (0.65% of the data) had any problem, and a single row had two. The damage was therefore isolated and spread thinly across columns, not concentrated in a block of corrupted records.
+
+**Decision:** I set only the invalid cell to missing and kept the rest of the row. Deleting the 326 rows would have thrown away valid information in the other 24 columns. Replacing a bad age with the median, or capping a rate at 100, would have created a number that nobody recorded. Setting the value to missing is the most conservative option, and it matches how I handled the missing values already in the data (3.8).
+
+**Outcome:** After the change, the checks confirmed that the values were sensible and that no rows were lost:
+
+| Column | Non-null count after cleaning | Range after cleaning |
+|---|---|---|
+| Age | 47,455 | 18 to 75 |
+| Total_Purchases | 49,960 | 0 to 128.7 |
+| Cart_Abandonment_Rate | 49,970 | 0 to 100.00 |
+| Discount_Usage_Rate | 46,293 | 0.24 to 99.96 |
+
+The data frame still had 50,000 rows. Missing ages rose from 2,495 to 2,545, missing purchase counts from 0 to 40, missing cart abandonment values from 0 to 30, and missing discount values from 3,500 to 3,707.
+
+### 3.7 Non-whole purchase counts (identified, not altered)
+
+I identified 11,241 `Total_Purchases` values (22.5% of rows) that are not whole numbers, but I did not change them. Unlike the 40 negative values, the fractional values are far too widespread to be treated as isolated entry errors, and blanking them would have removed nearly a quarter of a core variable. They remain as recorded and are listed as a limitation in Section 8.
+
+### 3.8 Missing values
+
+**Inventory:** Fourteen columns contain missing values, ranging from 0.3% (`Customer_Service_Calls`, 168 rows) to 12.0% (`Social_Media_Engagement_Score`, 6,000 rows). The largest gaps are in the engagement and financial columns, for example `Credit_Balance` (5,500 rows, 11.0%) and `Mobile_App_Usage` (5,000 rows, 10.0%).
+
+**Decision:** I did not fill or delete any missing values. The notebook contains no imputation and no row removal for the existing gaps. Every analysis uses the customers who have a recorded value for the variable in question, and I report the number of customers behind each average (the `N_Retained` and `N_Churned` columns in the Q1 profile).
+
+**Why:** The work in this project is exploratory, and pandas skips missing values when it calculates means, counts, and group summaries, so the analysis runs correctly without filling them. Filling blanks with zero would have been wrong, because several of these columns also contain genuine zeros, which means a blank and a zero are different things. Deleting every row with a gap would have removed a large share of the customers, because the gaps are spread across 14 columns.
+
+### 3.9 Are the gaps linked to churn?
+
+Leaving values missing is only safe if the missing customers are not systematically different from the rest. I tested this by comparing the churn rate of customers with a missing value against those with a recorded value, first for `Age` and then for every column with gaps.
+
+| Column | Customers missing | Churn when missing | Churn when present | Gap (points) |
+|---|---|---|---|---|
+| Session_Duration_Avg | 3,399 | 41.1% | 28.0% | **+13.1** |
+| Email_Open_Rate | 2,528 | 40.7% | 28.3% | **+12.4** |
+| Customer_Service_Calls | 168 | 35.7% | 28.9% | +6.8 |
+| Product_Reviews_Written | 3,500 | 30.0% | 28.8% | +1.2 |
+| Returns_Rate | 4,491 | 29.9% | 28.8% | +1.1 |
+| Social_Media_Engagement_Score | 6,000 | 29.7% | 28.8% | +0.9 |
+| Credit_Balance | 5,500 | 29.5% | 28.8% | +0.7 |
+| Days_Since_Last_Purchase | 3,000 | 29.5% | 28.9% | +0.6 |
+| Wishlist_Items | 4,000 | 29.0% | 28.9% | +0.1 |
+| Mobile_App_Usage | 5,000 | 28.7% | 28.9% | −0.2 |
+| Pages_Per_Session | 3,000 | 27.9% | 29.0% | −1.1 |
+| Payment_Method_Diversity | 2,500 | 27.9% | 29.0% | −1.1 |
+| Discount_Usage_Rate | 3,500 | 26.3% | 29.1% | −2.8 |
+| Age | 2,495 | 25.3% | 29.1% | −3.8 |
+
+
+**Finding:** For most columns the churn rate of the missing group is within about 3 points of the rest. Two columns stand out: customers with a missing `Session_Duration_Avg` or `Email_Open_Rate` churned at about 41%, compared with about 28% for those with a recorded value. Missing `Customer_Service_Calls` is also higher (35.7%), though it covers only 168 customers.
+
+**Interpretation:** Missingness is not random in every column. In at least two engagement columns, customers with no recorded value are more likely to have churned. 
+
+### 3.10 Derived columns
+
+I created these columns on the working copy to make the segment comparisons possible. Each keeps the original column intact.
+
+| New column | Built from | Method |
+|---|---|---|
+| `Churn_status` | `Churned` | Mapped 0 to "Retained" and 1 to "Churned" |
+| `LTV_Tier` | `Lifetime_Value` | Split into four equal-sized groups (quartiles): Low, Mid-Low, Mid-High, High (12,500 customers each) |
+| `Age_Band` | `Age` | Fixed ranges: 18–24, 25–34, 35–44, 45–54, 55–64, 65+ |
+| `Tenure_Band` | `Membership_Years` | Fixed ranges: under 1 year, 1–2, 2–3, 3–5, 5+ years |
+| `Recency_Band` | `Days_Since_Last_Purchase` | Fixed ranges: 0–14, 15–29, 30–59, 60–89, 90+ days |
+
+**Why two different banding methods:** For customer value I used equal-sized quartile groups (`pd.qcut`). As I documented in the notebook, this ranks customers by lifetime value and splits them at the 25th, 50th, and 75th percentiles, so each tier holds the same share of the customer base and the churn rates are directly comparable. For age, tenure, and recency I used fixed ranges (`pd.cut`), because those ranges carry business meaning ("under 25", "less than a year", "90 or more days inactive"), which a quartile boundary does not.
+
+The widest band, "90+ days", is open-ended. The data ends at 287 days, and the upper edge of 400 in the code is only a ceiling. The last band holds 2,313 customers, so splitting it further would have produced small groups.
+
+### 3.11 Reusable functions
+
+To keep every comparison consistent, I wrote four helper functions once and reused them. `churn_summary` groups customers by any column and returns the number of customers, the number who churned, the churn rate, and the gap from the overall rate in percentage points (used in Q3 and for recency in Q6). `ladder` takes a list of behaviours, splits customers into four equal groups from lowest to highest on each, and returns the churn rate of each group plus the gap between the highest and lowest (used in Q4 to Q7). `plot_ladder` and `plot_churn` draw the labelled heat maps and bar charts.
+
+Using one function for all groups guarantees that the churn rate and the gap are calculated the same way everywhere, and it avoids repeating the same code for each variable.
 
 ---
 
-## Data cleaning: what I found and what I decided
+## 4. Exploratory Data Analysis: Approach and Techniques
 
-- **Impossible values.** Summary statistics exposed ages of 5, 10, 150, and 200 (50 customers), 40 negative purchase counts, and 237 percentage values above 100 (cart abandonment and discount usage).
-- **Cells, not rows.** Only 326 rows (0.65%) had a problem, and just one had two. I set only the invalid cells to missing, on a working copy, instead of deleting rows or inventing replacements. All 50,000 customers stayed in the analysis.
-- **Existing missing values left as they are.** Fourteen columns have gaps of up to 12%. I reported how many customers sit behind every result. A check showed that customers with a missing session duration or email open rate churned at about 41% against 28% for the rest, so those gaps are not random.
-- **Fractional purchase counts.** 11,241 rows (22.5%) hold non-whole purchase counts. I flagged them and left them unchanged.
+This section lists the techniques I used and why. The full results are in [Section 6](#6-business-questions-findings-and-insights), under each business question.
 
----
+Two ideas underpin most of the analysis. `Churned` is 0 or 1, so its average for any group of customers is that group's churn rate, and one calculation serves every comparison. And a group's rate is judged against the overall 28.9% (or against another group) in percentage points: 48.4% against 28.9% is a gap of 19.5 points.
 
-## What a retention team could consider
+**4.1 Baseline churn measurement:** Counts and percentages of each churn status, and the average of the `Churned` column, give the overall rate that every later comparison is judged against. 14,450 of 50,000 customers churned (28.9%).
 
-These are suggestions drawn from the patterns above. None has been tested.
+**4.2 Profile comparison of group averages:** I grouped customers by churn status and compared the average of every numeric variable, with the difference, the percentage difference, and the number of customers behind each average, arranged in five themes. It works as a screening step that shows which variables differ most. Churned customers show lower engagement, fewer purchases, longer inactivity, more friction, and a higher order value, while membership years and payment method diversity are equal.
 
-- Look separately at the high-value tier, where churn is almost as high as in the lowest tier.
-- Examine what is different about 18–24 customers before acting on the age finding (see the limitations).
-- Help low-frequency customers reach a regular buying pattern, rather than relying on discounts.
-- Investigate checkout abandonment and customers who contact support repeatedly.
-- Consider win-back messages around 30 and 60 days without a purchase.
+**4.3 Value concentration and value tiers:** I compared the churned group's share of lifetime value with its share of customers, then split customers into four equal-sized value tiers and calculated churn in each. The tiers revealed what the averages hid: a similar share of value (28.6%) and customers (28.9%), but a U-shaped churn pattern across tiers.
 
----
+**4.4 Segment comparison by category or band:** One function summarises churn for any grouping, and the spread between the highest and lowest rate ranks the four dimensions. Customer counts sit next to the rates, which guards against reading too much into small groups. Age separates churn far more than anything else (spread 22.9 points), while country, signup quarter, and tenure are near flat.
 
-## Limitations
+**4.5 Quartile-band comparison (the "ladder"):** For each behaviour, customers with a recorded value are split into four equal groups from lowest to highest, and churn is calculated in each. The gap between the highest and lowest group is in churn-rate points for every behaviour, so behaviours with different units compare on one scale. It also shows the shape of a relationship (steady slope, sudden jump, flat line), and a few extreme values cannot dominate it.
 
-- **The data is a snapshot with no dates.** It shows that churned customers *have* lower engagement, not that their engagement fell before they left.
-- **The findings are associations, not proof of cause.** No significance tests were run.
-- **The age finding needs checking.** Age 18 alone holds 2,639 customers, about 40% of the 18–24 group, which could mean the youngest customers are recorded at the minimum age. Churn at age 18 should be compared with ages 19–24.
-- **Variable definitions are undocumented.** The currency and period of lifetime value, and the churn time window, are not stated.
-- **Scope.** Two further business questions (which customers to save first, and the size of the opportunity) are not yet answered.
+**4.6 Two-way grid:** A pivot table of discount usage group against purchase frequency group, with a grid of customer counts. A single comparison cannot say whether a discount effect is real or only reflects how often customers buy, and the grid separates the two. Purchase frequency turned out to be the stronger factor.
+
+**4.7 Recency bands:** Fixed day windows turn inactivity into trigger points for action. Churn climbs from 23.4% to 49.8% as inactivity grows.
 
 ---
 
-## Repository
+## 6. Business Questions, Findings, and Insights
 
-- `Ecom_project.ipynb`: the full analysis (cleaning, exploration, seven business questions)
-- `Detailed_Report.md`: the full write-up, with the reasoning behind each step and each result
-- `images/`: charts used in the write-ups
+---
 
-<!-- CONFIRM: use your actual notebook file name. -->
+### Q1. What is our churn rate, and how do churned customers differ from retained ones?
 
-To run the notebook, install `pandas`, `numpy`, `matplotlib`, and `seaborn`, place `eCommerce-dataset.csv` in the same folder, and run the cells from top to bottom.
+![Customers by churn status](images/01_customers_by_churn_status.png)
+
+**Why it matters.** The churn rate is the first thing a retention team needs to know, because it sets the size of the problem. The comparison of churned and retained customers is a screening step: it shows which characteristics differ, so the deeper analyses can focus there.
+
+**Approach.** I counted customers in each churn group, converted the counts to percentages, and confirmed the churn rate as the average of the 0/1 `Churned` column. I then compared the average of every numeric variable between the two groups (technique 4.2), reporting the number of customers with a recorded value behind each average.
+
+**Results: churn rate.** 35,550 customers were retained (71.1%) and 14,450 churned (28.9%). The overall churn rate is **28.9%** (14,450 customers out of 50,000).
+
+**Results: churned versus retained profile.** The averages below were calculated after the invalid values had been set to missing. The number of customers with a recorded value behind each average ranges from about 31,300 to 35,550 for retained customers and from about 12,700 to 14,450 for churned customers, depending on the variable.
+
+- **Demographics and membership.** Churned customers are younger on average (35.90 against 38.53 years, 6.83% lower). Membership years are identical at 2.98 in both groups.
+- **Engagement and interaction.** All eight measures are lower for churned customers: logins 9.12 against 12.64 (27.86% lower), session duration 23.69 against 29
+1. **They are less engaged.** All eight engagement measures are lower for churned customers, by 19% to 31%.
+2. **They buy less often and have been inactive for longer.**
+3. **They show more friction.** Higher cart abandonment, more service calls, and a slightly higher returns rate are the unhealthy direction, so they support the engagement and purchasing findings and do not contradict them.
+4. **They spend more per order.** This is the main difference that runs against the pattern of weaker behaviour, and Q6 examines it further.
+
+Some measures show no real difference: membership years, payment method diversity, and lifetime value. Churned customers are also about 2.6 years younger on average, and they have a lower average credit balance, although the meaning of that variable is not documented.
+
+**Key insight.** Churned customers look different from retained customers mainly in how they behave (engagement, buying frequency, friction), not in how long they have been members or how much lifetime value they hold.
+
+**Implications.** Averages show that the groups differ, not why, and they say nothing about how risk changes across the range of a behaviour. The behaviour-based questions (Q4 to Q7) address this. The nearly identical average lifetime value is the reason Q2 looks beyond averages.
+
+---
+
+**4.8 Signal ranking with correlation.** For 15 behaviours I took the range of the four-group churn rates, noted the riskiest group, and calculated the correlation with `Churned`. The range captures any pattern, including jumps and U-shapes, and the correlation measures straight-line movement, so reading both shows where a straight-line measure understates a real relationship.
+
+---
+
+
+
