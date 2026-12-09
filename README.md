@@ -288,16 +288,62 @@ I counted customers in each churn group, converted the counts to percentages, an
 ---
 ### Q4. Do churned customers disengage before they leave?
 
-![Churn rate by engagement metrics]()
+![Churn rate by engagement metrics](https://github.com/Princess-Okere/ecommerce-customer-churn-analysis/blob/607588214aa27476efb09b7c354ded3ed191b07a/03_engagement_ladder_heatmap.png)
+
 **Why it matters:** Engagement is something the business can influence through email, app notifications, and personalisation. If lower engagement goes with churn, engagement metrics could act as an early-warning layer for a retention team.
 
 **Approach:** I used the quartile-band comparison on eight engagement behaviours: logins, session duration, pages per session, mobile app usage, email open rate, social media engagement, wishlist items, and product reviews written. For each, customers with a recorded value were split into four equal groups from lowest to highest, and the churn rate was calculated in each.
 
 **Results:** In every case churn falls steadily as engagement rises, from the lowest group to the highest: email open rate from 46.3% to 18.7% (a gap of 27.7 points), pages per session from 46.3% to 18.9% (27.5), session duration from 46.4% to 19.1% (27.3), mobile app usage from 46.3% to 19.5% (26.8), logins from 43.5% to 19.2% (24.2), social media engagement from 43.1% to 19.4% (23.7), wishlist items from 42.6% to 19.9% (22.7), and product reviews written from 41.5% to 19.5% (22.0). The biggest fall comes between the lowest and second-lowest groups: for email open rate, churn drops from 46.3% to 27.0% in one step. See Chart 3.
 
-**What the results mean:** All eight behaviours show the same pattern. The lowest-engagement group churns at 41.5% to 46.4%, and the highest at 18.7% to 19.9%, with gaps of 22.0 to 27.7 points.
-
 **Key insight:** Engagement and retention move together across every type of interaction measured. Because the eight behaviours measure related things (customers who log in often also tend to browse more), they should be read as one theme, low engagement, and not as eight independent causes.
+
+---
+
+### Q5. Is dissatisfaction driving churn: service calls, returns, and cart abandonment?
+
+![Churn rate by friction level](https://github.com/Princess-Okere/ecommerce-customer-churn-analysis/blob/607588214aa27476efb09b7c354ded3ed191b07a/04_friction_ladder_heatmap.png)
+
+**Why it matters:** Engagement problems call for marketing. Friction problems, such as repeated calls to support, product returns, and abandoned checkouts, point to operations, support, and product teams. Knowing which kind of problem is associated with churn tells management who needs to act.
+
+**Approach:** I reused the quartile-band comparison from Q4 on three friction behaviours: customer service calls, returns rate, and cart abandonment rate. The dataset has no direct satisfaction measure, so these three behaviours act as indirect signs of dissatisfaction.
+
+**Results:** Cart abandonment stays between 18.6% and 24.7% across the lowest three groups, then jumps to 52.6% in the highest group, a gap of 33.9 points. Customer service calls rise from 13.8% in the lowest group to 18.2% in the second, then jump to 40.1% in the third and 45.8% in the highest, a gap of 32.0 points. Returns rate rises gradually from 25.5% to 26.8%, 29.5%, and 33.5%, the smallest gap of the three at 8.0 points. 
+
+**Key insight.** Cart abandonment and service calls show the strongest association with churn of any behaviour measured (Q7 confirms this). Returns rate is the weakest of the three.
+
+---
+
+### Q6. Does purchase behaviour and discount dependence signal churn risk?
+
+**Why it matters:** This question contains two business worries. The first is whether customers who buy less often, or spend differently, are more likely to leave. The second is whether the business is buying loyalty with discounts: a heavy discount user might be a loyal bargain hunter, or someone who disappears when the deals stop. If discounts do not build repeat buying, they are lost margin.
+
+**Approach.** I used three analyses: (a) the quartile-band comparison on total purchases, average order value, and discount usage rate; (b) a two-way grid of discount usage against purchase frequency, with a second grid of customer counts to check the cell sizes; and (c) recency bands for days since last purchase.
+
+**Results (a): quartile bands.**
+
+- *Total purchases:* the lowest group churns at 45.5%, and the other three are almost identical at 23.2%, 23.0%, and 23.2%, a gap of 22.3 points.
+- *Average order value:* churn rises from 21.9% in the lowest group to 24.6%, 29.2%, and 39.9% in the highest, a gap of 18.1 points. The steps grow larger toward the top (2.7, 4.6, and 10.7 points).
+- *Discount usage rate:* churn falls from 35.5% in the lowest group to 29.3%, 25.7%, and 25.8%, a gap of 9.7 points.
+
+**Results (b): discount usage against purchase frequency.** In the lowest purchase-frequency column, churn is 49.0% for the lowest discount group, 45.9% for Mid-Low, 41.8% for Mid-High, and 45.5% for the highest discount group. In the other three purchase columns, the lowest-discount row churns at 29.9%, 30.6%, and 31.4%, and the highest-discount row at 19.9%, 19.6%, and 19.5%, with the middle two rows in between (19.4% to 24.3%). Every cell holds between 2,449 and 3,150 customers, so none is too thin to rely on. See Chart 5.
+
+![Churn rate by discount vs purchase frequency]()
+
+**Results (c): recency.** Churn rises with every step of inactivity: 23.4% for 0–14 days (18,027 customers), 27.2% for 15–29 days (11,462), 31.8% for 30–59 days (11,226), 38.1% for 60–89 days (3,972), and 49.8% for 90 or more days (2,313). The steps grow larger (3.8, 4.6, 6.3, and 11.7 points), and the rate passes the company average of 28.9% in the 30–59 day window. See Chart 6.
+
+![Churn rate by recency band]()
+
+**What the results mean.**
+
+- **Purchase frequency is a cliff, not a slope.** The lowest group churns at roughly double the rate of every other group, and buying more than that does not lower churn further. What matters is whether a customer gets past a low number of purchases.
+- **Higher order value goes with higher churn, and the effect accelerates at the top.** The highest-spend quarter drives most of it. This is consistent with the Q1 average (134.76 for churned customers against 118.38).
+- **Discount usage has a modest, one-directional association.** Customers who rarely use discounts churn more than those who use them moderately or heavily. Heavy discount users do not leave more often than others, so there is no sign that discounts attract customers who leave once the deals stop.
+- **The grid separates the two factors.** Customers with the fewest purchases churn at 41.8% to 49.0% whatever their discount usage, so discounts do not rescue them. Beyond that group, churn drops sharply and does not fall further with more purchases. Discounts still play a smaller role: among regular buyers, those who rarely use discounts churn at about 30% to 31%, compared with about 19.5% to 19.9% for heavy discount users.
+- **Recency rises like a staircase and accelerates.** It crosses the company average at around 30 days without a purchase.
+
+**Key insight.** A regular buying habit is a stronger sign of retention than discount usage. The grid shows that encouraging discount use alone is not enough to retain customers who have not developed regular purchasing.
+
 
 
 
