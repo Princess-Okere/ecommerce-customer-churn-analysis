@@ -271,10 +271,33 @@ I counted customers in each churn group, converted the counts to percentages, an
 **Key insight.** The business is losing customers at both ends of the value distribution. The highest churn rate is among the lowest-value customers (41.3%), but the High tier is not far behind at 39.6%, which means nearly 4 in 10 of the most valuable customers have churned.
 
 ---
+### Q3. Where is churn concentrated: by country, age group, tenure, or signup quarter?
 
+**Why it matters.** Identifying high-churn segments helps target retention efforts.
 
+**Approach.** Using `churn_summary`, I compared customer counts, churn rates, and the highest-to-lowest rate spread across the four dimensions. Age and tenure were grouped into bands (see 3.10).
+
+**Results.**
+- **Country:** Rates ranged from 27.3% (France) to 29.9% (Australia), a 2.6-point spread. The USA had the largest customer base (17,384) at 29.1%.
+- **Age:** The 18–24 group recorded 48.4% churn (3,211 of 6,637), while other age bands ranged from 25.5% to 26.6%.
+- **Tenure:** Rates ranged from 28.5% (1–2 years) to 29.5% (2–3 years).
+- **Signup quarter:** Rates ranged from 28.2% (Q4) to 29.7% (Q2).
+
+**Key insight.** Churn is concentrated among customers aged 18–24; country, tenure, and signup quarter show little variation.
 
 ---
+### Q4. Do churned customers disengage before they leave?
+
+![Churn rate by engagement metrics]()
+**Why it matters:** Engagement is something the business can influence through email, app notifications, and personalisation. If lower engagement goes with churn, engagement metrics could act as an early-warning layer for a retention team.
+
+**Approach:** I used the quartile-band comparison on eight engagement behaviours: logins, session duration, pages per session, mobile app usage, email open rate, social media engagement, wishlist items, and product reviews written. For each, customers with a recorded value were split into four equal groups from lowest to highest, and the churn rate was calculated in each.
+
+**Results:** In every case churn falls steadily as engagement rises, from the lowest group to the highest: email open rate from 46.3% to 18.7% (a gap of 27.7 points), pages per session from 46.3% to 18.9% (27.5), session duration from 46.4% to 19.1% (27.3), mobile app usage from 46.3% to 19.5% (26.8), logins from 43.5% to 19.2% (24.2), social media engagement from 43.1% to 19.4% (23.7), wishlist items from 42.6% to 19.9% (22.7), and product reviews written from 41.5% to 19.5% (22.0). The biggest fall comes between the lowest and second-lowest groups: for email open rate, churn drops from 46.3% to 27.0% in one step. See Chart 3.
+
+**What the results mean:** All eight behaviours show the same pattern. The lowest-engagement group churns at 41.5% to 46.4%, and the highest at 18.7% to 19.9%, with gaps of 22.0 to 27.7 points.
+
+**Key insight:** Engagement and retention move together across every type of interaction measured. Because the eight behaviours measure related things (customers who log in often also tend to browse more), they should be read as one theme, low engagement, and not as eight independent causes.
 
 
 
