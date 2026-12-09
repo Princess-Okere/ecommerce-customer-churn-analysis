@@ -260,32 +260,35 @@ Two ideas underpin most of the analysis. `Churned` is 0 or 1, so its average for
 
 ### Q1. What is our churn rate, and how do churned customers differ from retained ones?
 
-![Customers by churn status](images/01_customers_by_churn_status.png)
+![Customers by churn status](https://github.com/Princess-Okere/ecommerce-customer-churn-analysis/blob/215d50fb0aa5d9c522f7cefa5acc12d9a0619509/01_customers_by_churn_status.png)
 
-**Why it matters.** The churn rate is the first thing a retention team needs to know, because it sets the size of the problem. The comparison of churned and retained customers is a screening step: it shows which characteristics differ, so the deeper analyses can focus there.
-
-**Approach.** I counted customers in each churn group, converted the counts to percentages, and confirmed the churn rate as the average of the 0/1 `Churned` column. I then compared the average of every numeric variable between the two groups (technique 4.2), reporting the number of customers with a recorded value behind each average.
+The churn rate is the first thing a retention team needs to know, because it sets the size of the problem. The comparison of churned and retained customers is a screening step: it shows which characteristics differ, so the deeper analyses can focus there.
+I counted customers in each churn group, converted the counts to percentages, and confirmed the churn rate as the average of the 0/1 `Churned` column. I then compared the average of every numeric variable between the two groups (technique 4.2), reporting the number of customers with a recorded value behind each average.
 
 **Results: churn rate.** 35,550 customers were retained (71.1%) and 14,450 churned (28.9%). The overall churn rate is **28.9%** (14,450 customers out of 50,000).
 
-**Results: churned versus retained profile.** The averages below were calculated after the invalid values had been set to missing. The number of customers with a recorded value behind each average ranges from about 31,300 to 35,550 for retained customers and from about 12,700 to 14,450 for churned customers, depending on the variable.
+---
+### Q2. How much value is leaving with churned customers, and are we losing our best customers or our least valuable ones?
 
-- **Demographics and membership.** Churned customers are younger on average (35.90 against 38.53 years, 6.83% lower). Membership years are identical at 2.98 in both groups.
-- **Engagement and interaction.** All eight measures are lower for churned customers: logins 9.12 against 12.64 (27.86% lower), session duration 23.69 against 29
-1. **They are less engaged.** All eight engagement measures are lower for churned customers, by 19% to 31%.
-2. **They buy less often and have been inactive for longer.**
-3. **They show more friction.** Higher cart abandonment, more service calls, and a slightly higher returns rate are the unhealthy direction, so they support the engagement and purchasing findings and do not contradict them.
-4. **They spend more per order.** This is the main difference that runs against the pattern of weaker behaviour, and Q6 examines it further.
+![Churn rate by value tier]()
 
-Some measures show no real difference: membership years, payment method diversity, and lifetime value. Churned customers are also about 2.6 years younger on average, and they have a lower average credit balance, although the meaning of that variable is not documented.
+**Why it matters.** Two companies with the same churn rate can be in very different positions. Losing low-value customers is a nuisance. Losing the highest-value customers is a serious threat. The question tells management how urgent the problem is.
 
-**Key insight.** Churned customers look different from retained customers mainly in how they behave (engagement, buying frequency, friction), not in how long they have been members or how much lifetime value they hold.
+**Approach.** In two steps. First, I totalled and averaged `Lifetime_Value` by churn status and calculated the churned group's share of total value and of customers. Second, I split customers into four equal-sized value tiers using `pd.qcut` and calculated the churn rate within each tier.
 
-**Implications.** Averages show that the groups differ, not why, and they say nothing about how risk changes across the range of a behaviour. The behaviour-based questions (Q4 to Q7) address this. The nearly identical average lifetime value is the reason Q2 looks beyond averages.
+**Results: value by churn status.** The 14,450 churned customers hold a total lifetime value of 20,597,365.76 (an average of 1,425.42 each). The 35,550 retained customers hold 51,433,948.84 (an average of 1,446.81 each). Churned customers are **28.9% of customers** and hold **28.6% of total lifetime value**.
+
+**Results: churn by value tier.** Each tier holds 12,500 customers, and the overall churn rate is 28.9%. The churn rate is 41.3% in the Low tier (12.4 points above the overall rate), 20.3% in the Mid-Low tier (8.6 points below), 14.4% in the Mid-High tier (14.5 points below), and 39.6% in the High tier (10.7 points above). *(The gaps from the overall rate are calculated from the tier rates and the overall rate of 28.9%.)* See Chart 2.
+
+**What the results mean.** On the surface, the first comparison says the business has lost customers whose combined value is roughly in proportion to their number. The tier view shows this is misleading. Churn is highest at both ends of the value range and lowest in the middle, a **U-shape**. The totals look balanced because the two ends offset each other: low-value churners take little value with them, and high-value churners take a lot.
+
+**Key insight.** The business is losing customers at both ends of the value distribution. The highest churn rate is among the lowest-value customers (41.3%), but the High tier is not far behind at 39.6%, which means nearly 4 in 10 of the most valuable customers have churned.
+
+**Implications.** Churn is not only a low-value problem, so a retention programme aimed only at weak customers would miss the more costly loss. The High tier deserves its own investigation. Two cautions apply: lifetime value measures the value a customer has brought in, not future revenue, so 28.6% does not mean the business has lost 28.6% of its revenue, and the dataset does not state the currency or period. The notebook also did not calculate how much lifetime value sits with churned customers in each tier, so the size of the High-tier loss in money terms is not yet quantified.
 
 ---
 
-**4.8 Signal ranking with correlation.** For 15 behaviours I took the range of the four-group churn rates, noted the riskiest group, and calculated the correlation with `Churned`. The range captures any pattern, including jumps and U-shapes, and the correlation measures straight-line movement, so reading both shows where a straight-line measure understates a real relationship.
+
 
 ---
 
