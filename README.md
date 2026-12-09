@@ -6,18 +6,6 @@ An exploratory analysis of 50,000 e-commerce customers in Python, built to answe
 **Data:** Customer Engagement and Churn Analytics Dataset from Kaggle · 50,000 customers · 25 variables
 **Scope:** Data cleaning, exploratory analysis, and seven business questions. The analysis is descriptive. It finds patterns and associations and does not include a predictive model.
 
-## Table of Contents
-
-1. [Project Overview](#1-project-overview)
-2. [Data Understanding](#2-data-understanding)
-3. [Data Cleaning and Preprocessing](#3-data-cleaning-and-preprocessing)
-4. [Exploratory Data Analysis: Approach and Techniques](#4-exploratory-data-analysis-approach-and-techniques)
-5. [Data Visualization](#5-data-visualization)
-6. [Business Questions, Findings, and Insights](#6-business-questions-findings-and-insights)
-7. [Overall Findings and Business Implications](#7-overall-findings-and-business-implications)
-8. [Limitations and Areas for Further Investigation](#8-limitations-and-areas-for-further-investigation)
-9. [Conclusion](#9-conclusion)
-
 ---
 ## Project Overview
 
@@ -254,7 +242,7 @@ Two ideas underpin most of the analysis. `Churned` is 0 or 1, so its average for
 
 ---
 
-## 6. Business Questions, Findings, and Insights
+## 5. Business Questions, Findings, and Insights
 
 ---
 
@@ -270,7 +258,7 @@ I counted customers in each churn group, converted the counts to percentages, an
 ---
 ### Q2. How much value is leaving with churned customers, and are we losing our best customers or our least valuable ones?
 
-![Churn rate by value tier]()
+![Churn rate by value tier](https://github.com/Princess-Okere/ecommerce-customer-churn-analysis/blob/6a89eb9c9d6e644de6393e67fa8a0685ebaa3c55/02_churn_rate_by_value_tier.png)
 
 **Why it matters.** Two companies with the same churn rate can be in very different positions. Losing low-value customers is a nuisance. Losing the highest-value customers is a serious threat. The question tells management how urgent the problem is.
 
@@ -278,13 +266,9 @@ I counted customers in each churn group, converted the counts to percentages, an
 
 **Results: value by churn status.** The 14,450 churned customers hold a total lifetime value of 20,597,365.76 (an average of 1,425.42 each). The 35,550 retained customers hold 51,433,948.84 (an average of 1,446.81 each). Churned customers are **28.9% of customers** and hold **28.6% of total lifetime value**.
 
-**Results: churn by value tier.** Each tier holds 12,500 customers, and the overall churn rate is 28.9%. The churn rate is 41.3% in the Low tier (12.4 points above the overall rate), 20.3% in the Mid-Low tier (8.6 points below), 14.4% in the Mid-High tier (14.5 points below), and 39.6% in the High tier (10.7 points above). *(The gaps from the overall rate are calculated from the tier rates and the overall rate of 28.9%.)* See Chart 2.
-
-**What the results mean.** On the surface, the first comparison says the business has lost customers whose combined value is roughly in proportion to their number. The tier view shows this is misleading. Churn is highest at both ends of the value range and lowest in the middle, a **U-shape**. The totals look balanced because the two ends offset each other: low-value churners take little value with them, and high-value churners take a lot.
+**Results: churn by value tier.** Each tier holds 12,500 customers, and the overall churn rate is 28.9%. The churn rate is 41.3% in the Low tier (12.4 points above the overall rate), 20.3% in the Mid-Low tier (8.6 points below), 14.4% in the Mid-High tier (14.5 points below), and 39.6% in the High tier (10.7 points above). 
 
 **Key insight.** The business is losing customers at both ends of the value distribution. The highest churn rate is among the lowest-value customers (41.3%), but the High tier is not far behind at 39.6%, which means nearly 4 in 10 of the most valuable customers have churned.
-
-**Implications.** Churn is not only a low-value problem, so a retention programme aimed only at weak customers would miss the more costly loss. The High tier deserves its own investigation. Two cautions apply: lifetime value measures the value a customer has brought in, not future revenue, so 28.6% does not mean the business has lost 28.6% of its revenue, and the dataset does not state the currency or period. The notebook also did not calculate how much lifetime value sits with churned customers in each tier, so the size of the High-tier loss in money terms is not yet quantified.
 
 ---
 
