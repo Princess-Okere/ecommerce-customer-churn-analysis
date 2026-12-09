@@ -326,24 +326,35 @@ I counted customers in each churn group, converted the counts to percentages, an
 - *Average order value:* churn rises from 21.9% in the lowest group to 24.6%, 29.2%, and 39.9% in the highest, a gap of 18.1 points. The steps grow larger toward the top (2.7, 4.6, and 10.7 points).
 - *Discount usage rate:* churn falls from 35.5% in the lowest group to 29.3%, 25.7%, and 25.8%, a gap of 9.7 points.
 
-**Results (b): discount usage against purchase frequency.** In the lowest purchase-frequency column, churn is 49.0% for the lowest discount group, 45.9% for Mid-Low, 41.8% for Mid-High, and 45.5% for the highest discount group. In the other three purchase columns, the lowest-discount row churns at 29.9%, 30.6%, and 31.4%, and the highest-discount row at 19.9%, 19.6%, and 19.5%, with the middle two rows in between (19.4% to 24.3%). Every cell holds between 2,449 and 3,150 customers, so none is too thin to rely on. See Chart 5.
+**Results (b): discount usage against purchase frequency.** In the lowest purchase-frequency column, churn is 49.0% for the lowest discount group, 45.9% for Mid-Low, 41.8% for Mid-High, and 45.5% for the highest discount group. In the other three purchase columns, the lowest-discount row churns at 29.9%, 30.6%, and 31.4%, and the highest-discount row at 19.9%, 19.6%, and 19.5%, with the middle two rows in between (19.4% to 24.3%). Every cell holds between 2,449 and 3,150 customers, so none is too thin to rely on.
 
-![Churn rate by discount vs purchase frequency]()
+![Churn rate by discount vs purchase frequency](https://github.com/Princess-Okere/ecommerce-customer-churn-analysis/blob/ea9235187ec4f0d0643c4e97dd4cd432795c499f/05_discount_vs_purchase_frequency_heatmap.png)
 
-**Results (c): recency.** Churn rises with every step of inactivity: 23.4% for 0–14 days (18,027 customers), 27.2% for 15–29 days (11,462), 31.8% for 30–59 days (11,226), 38.1% for 60–89 days (3,972), and 49.8% for 90 or more days (2,313). The steps grow larger (3.8, 4.6, 6.3, and 11.7 points), and the rate passes the company average of 28.9% in the 30–59 day window. See Chart 6.
+**Results (c): recency.** Churn rises with every step of inactivity: 23.4% for 0–14 days (18,027 customers), 27.2% for 15–29 days (11,462), 31.8% for 30–59 days (11,226), 38.1% for 60–89 days (3,972), and 49.8% for 90 or more days (2,313). The steps grow larger (3.8, 4.6, 6.3, and 11.7 points), and the rate passes the company average of 28.9% in the 30–59 day window.
 
-![Churn rate by recency band]()
-
-**What the results mean.**
-
-- **Purchase frequency is a cliff, not a slope.** The lowest group churns at roughly double the rate of every other group, and buying more than that does not lower churn further. What matters is whether a customer gets past a low number of purchases.
-- **Higher order value goes with higher churn, and the effect accelerates at the top.** The highest-spend quarter drives most of it. This is consistent with the Q1 average (134.76 for churned customers against 118.38).
-- **Discount usage has a modest, one-directional association.** Customers who rarely use discounts churn more than those who use them moderately or heavily. Heavy discount users do not leave more often than others, so there is no sign that discounts attract customers who leave once the deals stop.
-- **The grid separates the two factors.** Customers with the fewest purchases churn at 41.8% to 49.0% whatever their discount usage, so discounts do not rescue them. Beyond that group, churn drops sharply and does not fall further with more purchases. Discounts still play a smaller role: among regular buyers, those who rarely use discounts churn at about 30% to 31%, compared with about 19.5% to 19.9% for heavy discount users.
-- **Recency rises like a staircase and accelerates.** It crosses the company average at around 30 days without a purchase.
+![Churn rate by recency band](https://github.com/Princess-Okere/ecommerce-customer-churn-analysis/blob/ea9235187ec4f0d0643c4e97dd4cd432795c499f/06_churn_rate_by_recency.png)
 
 **Key insight.** A regular buying habit is a stronger sign of retention than discount usage. The grid shows that encouraging discount use alone is not enough to retain customers who have not developed regular purchasing.
 
+---
+### Q7. Which behaviours are the strongest early-warning signals of churn?
+
+**Why it matters:** A retention team cannot watch 15 behaviours, but it can watch three or four. Ranking the behaviours by how strongly they separate churners turns the earlier analyses into a short list of signals to monitor.
+
+**Approach:** For 15 behaviours (the eight engagement behaviours, the three friction behaviours, total purchases, average order value, discount usage, and days since last purchase) I used the quartile-band comparison and calculated three measures. The **range** is the churn rate of the riskiest group minus that of the safest group. The **riskiest and safest groups** show the direction of the relationship. The **correlation** with `Churned` measures how consistently the two move together in a straight line. I excluded age and membership years (profile attributes), lifetime value and credit balance (financial attributes), and payment method diversity.
+
+**Results:** Ranked by range:
+
+- **Friction leads:** Cart abandonment has a range of 34.0 points and customer service calls 32.0. For both, the highest group is riskiest and the lowest safest, and the correlations with churn are 0.28 and 0.29.
+- **Engagement follows:** Email open rate (27.6), pages per session (27.4), session duration (27.3), mobile app usage (26.8), login frequency (24.3), social media engagement (23.7), wishlist items (22.7), and product reviews written (22.0). For all eight, the lowest group is riskiest and the highest safest, with correlations between −0.18 and −0.23.
+- **Purchase frequency** has a range of 22.5 (riskiest group Low, safest Mid-High; correlation −0.16).
+- **Average order value** has a range of 18.0 (riskiest High, safest Low), but a correlation of only 0.04.
+- **Days since last purchase** has a range of 16.3 (riskiest High, safest Low; correlation 0.15).
+- **Discount usage** (range 9.8, correlation −0.08) and **returns rate** (range 8.0, correlation 0.05) are the weakest.
+
+**Key insight.** Friction signals (cart abandonment, service calls) rank highest, a broad low-engagement pattern follows, and low purchase frequency is also a strong marker. Together they describe a churned customer as one who engages less, buys rarely, and runs into more friction.
+
+---
 
 
 
