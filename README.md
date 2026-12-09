@@ -3,17 +3,17 @@
 An exploratory analysis of 50,000 e-commerce customers in Python, built to answer a practical retention question: **who is churning, what is it costing, and which behaviours go with it?**
 
 **Tools:** Python (pandas, NumPy, Matplotlib, Seaborn) · Jupyter Notebook
-**Data:** Customer Engagement and Churn Analytics Dataset from Kaggle · 50,000 customers · 25 variables
+**Data:** Customer Engagement and Churn Analytics Dataset from Kaggle· 50,000 customers· 25 variables
 **Scope:** Data cleaning, exploratory analysis, and seven business questions. The analysis is descriptive. It finds patterns and associations and does not include a predictive model.
 
 ---
-## Project Overview
+## 1. Project Overview
 
 Customer churn is the loss of customers who stop buying from, or stop subscribing to, a business. For an e-commerce platform it matters because each departing customer takes future purchases with them, and keeping an existing customer is generally less costly than winning a new one. A retention team needs to know how many customers are leaving, how much value goes with them, who they are, and which behaviours go with leaving.
 
 This project investigates those questions for a platform with 50,000 customers. I set out to measure the overall churn rate, establish how much customer value is leaving, find where churn is concentrated, and rank the behaviours that accompany it, while being clear about what the data cannot show.
 
-### 1.2 Objectives
+### 1.1 Objectives
 
 I set out to:
 
@@ -23,7 +23,7 @@ I set out to:
 - Examine which engagement, friction, and purchasing behaviours accompany churn, and rank them as potential warning signals.
 - Turn the technical results into findings a retention or marketing team could act on, while being clear about what the data cannot show.
 
-### 1.3 Business questions
+### 1.2 Business questions
 
 The notebook opens with 7 business questions:
 
@@ -36,7 +36,7 @@ The notebook opens with 7 business questions:
 7. **Q7.** Which behaviours are the strongest early-warning signals of churn?
 
 
-### 1.4 Scope and approach
+### 1.3 Scope and approach
 
 The work follows a deliberate order: inspect and clean the data, establish the baseline churn rate, measure what churn costs in value, locate it across customer segments, and then examine behaviour. Each stage uses the previous one. The data is a snapshot with no transaction dates, so the analysis compares groups of customers. It cannot follow an individual customer over time.
 
@@ -62,15 +62,11 @@ I grouped the variables by what they describe. The notebook uses the same five g
 
 Several count-type columns are stored as decimals. This is a side effect of missing values: pandas stores a missing value as a floating-point `NaN`, so a column containing even one missing value is converted from integer to float. I noted this in the notebook when I inspected `Age`.
 
-### 2.3 Why this data suits the problem
-
-The dataset covers the three things a retention analysis needs: an outcome (`Churned`), a measure of customer worth (`Lifetime_Value`), and a wide set of behavioural signals (engagement, purchasing, friction, and financial variables). Because the outcome is a binary label, every behavioural variable can be compared between churned and retained customers, and the churn rate can be calculated for any group of customers.
-
-### 2.4 First look at the outcome
+### 2.3 First look at the outcome
 
 Of the 50,000 customers, **35,550 were retained (71.1%)** and **14,450 churned (28.9%)**. The outcome is moderately imbalanced rather than extremely so.
 
-### 2.5 What the first inspection revealed
+### 2.4 What the first inspection revealed
 
 I began with `df.shape`, `df.head()`, `df.info()`, a transposed `df.describe()`, and a count of missing values per column. The `describe()` output, and in particular the minimum and maximum of each column, exposed the data quality problems documented in Section 3: an age range of 5 to 200, a purchase count as low as −13 with a maximum of 128.7, and two rate columns that exceed 100. The rate variables (cart abandonment, discount usage, returns, email open rate) are expressed on a 0–100 scale, judging by their typical values.
 
@@ -222,8 +218,6 @@ Using one function for all groups guarantees that the churn rate and the gap are
 
 ## 4. Exploratory Data Analysis: Approach and Techniques
 
-This section lists the techniques I used and why. The full results are in [Section 6](#6-business-questions-findings-and-insights), under each business question.
-
 Two ideas underpin most of the analysis. `Churned` is 0 or 1, so its average for any group of customers is that group's churn rate, and one calculation serves every comparison. And a group's rate is judged against the overall 28.9% (or against another group) in percentage points: 48.4% against 28.9% is a gap of 19.5 points.
 
 **4.1 Baseline churn measurement:** Counts and percentages of each churn status, and the average of the `Churned` column, give the overall rate that every later comparison is judged against. 14,450 of 50,000 customers churned (28.9%).
@@ -243,8 +237,6 @@ Two ideas underpin most of the analysis. `Churned` is 0 or 1, so its average for
 ---
 
 ## 5. Business Questions, Findings, and Insights
-
----
 
 ### Q1. What is our churn rate, and how do churned customers differ from retained ones?
 
@@ -275,7 +267,7 @@ I counted customers in each churn group, converted the counts to percentages, an
 
 **Why it matters.** Identifying high-churn segments helps target retention efforts.
 
-**Approach.** Using `churn_summary`, I compared customer counts, churn rates, and the highest-to-lowest rate spread across the four dimensions. Age and tenure were grouped into bands (see 3.10).
+**Approach.** Using `churn_summary`, I compared customer counts, churn rates, and the highest-to-lowest rate spread across the four dimensions. Age and tenure were grouped into bands.
 
 **Results.**
 - **Country:** Rates ranged from 27.3% (France) to 29.9% (Australia), a 2.6-point spread. The USA had the largest customer base (17,384) at 29.1%.
@@ -339,6 +331,8 @@ I counted customers in each churn group, converted the counts to percentages, an
 ---
 ### Q7. Which behaviours are the strongest early-warning signals of churn?
 
+![Churn rate by behavioral signals](https://github.com/Princess-Okere/ecommerce-customer-churn-analysis/blob/57f5548db6f164c967c96d556a499e4f59cf6a53/07%20behavior%20signal%20ranking..png)
+
 **Why it matters:** A retention team cannot watch 15 behaviours, but it can watch three or four. Ranking the behaviours by how strongly they separate churners turns the earlier analyses into a short list of signals to monitor.
 
 **Approach:** For 15 behaviours (the eight engagement behaviours, the three friction behaviours, total purchases, average order value, discount usage, and days since last purchase) I used the quartile-band comparison and calculated three measures. The **range** is the churn rate of the riskiest group minus that of the safest group. The **riskiest and safest groups** show the direction of the relationship. The **correlation** with `Churned` measures how consistently the two move together in a straight line. I excluded age and membership years (profile attributes), lifetime value and credit balance (financial attributes), and payment method diversity.
@@ -355,6 +349,36 @@ I counted customers in each churn group, converted the counts to percentages, an
 **Key insight.** Friction signals (cart abandonment, service calls) rank highest, a broad low-engagement pattern follows, and low purchase frequency is also a strong marker. Together they describe a churned customer as one who engages less, buys rarely, and runs into more friction.
 
 ---
+
+## 6. Overall Findings and Business Implications
+
+### 6.1 The broader pattern
+
+Taken together, the analysis describes the churned customer as one who engages less across channels, buys infrequently, runs into more friction at checkout and with support, and has often gone longer without purchasing. Their order values are higher, and their tenure and average lifetime value look like those of retained customers. That last point is a warning about averages: the lifetime value comparison shows no difference, yet the value tiers show a clear pattern.
+
+Two findings stand apart from the behavioural pattern and need attention in their own right. The first is the U-shaped churn across value tiers, which means a high-value group is leaving at a rate close to the lowest-value group. The second is the concentration of churn in customers aged 18–24.
+
+### 6.2 Areas that may need management attention
+
+1. **High-value customers:** Churn in the High value tier is 39.6%, 10.7 points above the overall rate.
+2. **The 18–24 age group:** Churn is 48.4% in this group, and it accounts for roughly 23% of churners among customers with a known age.
+3. **Low-frequency buyers:** The lowest purchase-frequency group churns at 45.5%.
+4. **Checkout and support experience:** The strongest behavioural signals are cart abandonment and repeated service calls.
+
+All four are associations in a snapshot. None of the recommendations above has been tested, and the notebook does not estimate what any retention action would achieve.
+
+---
+
+## 7. Conclusion
+
+This project took a customer table of 50,000 records and worked through it in stages: inspecting and cleaning the data, measuring churn, valuing it, locating it, and examining the behaviours that accompany it.
+
+The cleaning stage shaped how far the results can be trusted. I found and handled impossible values in four columns by blanking only the affected cells, which left all 50,000 customers in the analysis. I chose not to fill or delete the existing missing values, and I tested whether the gaps were linked to churn, which showed that missing values in two engagement columns are not random.
+
+The analysis found that 28.9% of customers churned. Churned customers look different in behaviour, not in tenure or average value: they engage less, buy less often, have been inactive for longer, and meet more friction. Three findings go beyond that general pattern. Churn follows a U-shape across customer value, so a high-value group is leaving at nearly the rate of the lowest-value group, even though average lifetime value looks the same for churned and retained customers. Churn is concentrated in customers aged 18–24 (48.4%), while country, tenure, and signup quarter show no meaningful differences. And a regular buying habit matters more than discount usage: customers with the fewest purchases churn at about double the rate of the rest, whatever their discount use.
+
+For a retention team, the practical value is a short list of where to look: high-value customers, the youngest age group, low-frequency buyers, checkout and support friction, and win-back timing around 30 and 60 days of inactivity. The results are associations in a snapshot, so they identify where to investigate and which signals to monitor, not what causes customers to leave. 
+
 
 
 
