@@ -6,7 +6,14 @@ An exploratory analysis of 50,000 e-commerce customers in Python, built to answe
 **Data:** Customer Engagement and Churn Analytics Dataset from Kaggle· 50,000 customers· 25 variables
 **Scope:** Data cleaning, exploratory analysis, and seven business questions. The analysis is descriptive. It finds patterns and associations and does not include a predictive model.
 
+![View csv file here](https://github.com/Princess-Okere/ecommerce-customer-churn-analysis/blob/b182e8bf5a6e4ea5599a2039b75bba184116bc6b/eCommerce-dataset.csv)
+
+![View notebook (HTML file) here](https://github.com/Princess-Okere/ecommerce-customer-churn-analysis/blob/b182e8bf5a6e4ea5599a2039b75bba184116bc6b/Ecom_project%20(1).html)
+
+![View notebook (ipynb file) here](https://github.com/Princess-Okere/ecommerce-customer-churn-analysis/blob/b182e8bf5a6e4ea5599a2039b75bba184116bc6b/Ecom_project.ipynb)
+
 ---
+
 ## 1. Project Overview
 
 Customer churn is the loss of customers who stop buying from, or stop subscribing to, a business. For an e-commerce platform it matters because each departing customer takes future purchases with them, and keeping an existing customer is generally less costly than winning a new one. A retention team needs to know how many customers are leaving, how much value goes with them, who they are, and which behaviours go with leaving.
